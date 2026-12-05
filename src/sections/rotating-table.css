@@ -1,0 +1,38 @@
+.wheel-section{position:relative;background:#150e0a;border-block:1px solid var(--line);scroll-margin-top:0}
+.wheel-section::after{content:"";display:block;height:clamp(720px,132svh,1340px)}
+.wheel-stage{position:sticky;top:70px;padding-block:clamp(18px,4svh,54px);background:radial-gradient(ellipse at 25% 60%,#352015,transparent 60%),#150e0a}
+.wheel-heading,.table-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wheel-heading{margin-bottom:clamp(12px,3svh,30px)}.wheel-heading .eyebrow{margin-bottom:9px}
+.wheel-heading h2{font-size:clamp(2.4rem,min(6vw,8svh),6rem)}
+.wheel-layout{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(12px,4vw,68px)}
+.table-setting{position:relative;width:min(100%,52svh);margin:auto}
+.round-table{--turn:0deg;position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:4px double #ca975f;box-shadow:inset 0 0 0 6px #281b11,inset 0 0 0 7px #af7843,0 12px 19px #080402a0;transform:rotate(var(--turn));transition:transform .19s ease-out;background:repeating-radial-gradient(ellipse at 20% 136%,transparent 0 9px,#dbae6910 10px 11px,transparent 13px 21px),radial-gradient(ellipse at 20% 12%,#765237,#3d281c 59%,#21170f)}
+.table-medallion{position:absolute;inset:37%;border:3px double #be8c526a;border-radius:50%;display:grid;place-content:center;color:#dab276;background:radial-gradient(#563720,#3b281c);font-size:clamp(1.1rem,3.2vw,3.4rem)}
+.tasting-plate{position:absolute;transform:translate(-50%,-50%);width:25%;aspect-ratio:1;border-radius:50%;padding:1.8%;background:radial-gradient(circle,#9e886e 48%,#e3d7b8 65%,#baaa8b 70%,#e3d8bd 73%,#766044 76%);border:1px solid #ccbd9d;box-shadow:0 3px 7px #120a06c2}
+.tasting-plate img{width:100%;height:100%;object-fit:cover;border-radius:50%}.tasting-plate[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
+.table-pointer{position:absolute;right:-1%;top:calc(50% - 7px);border-block:7px solid transparent;border-right:10px solid var(--gold);pointer-events:none}
+.featured-plate{position:relative;height:clamp(250px,53svh,560px);border:1px solid var(--line);background:#281a12;overflow:hidden}
+.plate-portrait,.plate-portrait>img{width:100%;height:100%}.plate-portrait>img{object-fit:cover}.plate-caption{position:absolute;inset:auto 0 0;padding:65px clamp(13px,2.4vw,38px) 22px;background:linear-gradient(transparent,#100905ed 37%,#100905)}
+.plate-caption span,.table-foot{font-size:.73rem;color:var(--gold)}.plate-caption h3{font-size:clamp(1.7rem,3.6vw,4rem);margin:.18em 0}.plate-caption p{font-size:.92rem;color:var(--cream);margin:5px 0}.plate-caption strong{color:var(--gold)}
+.table-foot{margin-top:12px}.table-foot span:last-child{color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.plate-portrait{animation:serve-plate .52s var(--ease) both}@keyframes serve-plate{from{opacity:.65;transform:translateY(5px) scale(1.015)}to{opacity:1;transform:none}}}
+@media(max-width:650px){.wheel-stage{top:68px;padding-block:25px}.wheel-layout{grid-template-columns:1fr 1.05fr;gap:9px}.wheel-stage .wrap{width:calc(100% - 24px)}.featured-plate{height:clamp(275px,45svh,370px)}.plate-caption{padding:44px 9px 12px}.plate-caption p{font-size:.77rem}.plate-caption span,.table-foot{font-size:.63rem}.round-table{border-width:2px}.wheel-heading h2{font-size:clamp(2rem,8vw,3.2rem)}.table-pointer{border-right-width:6px;right:-3%}.plate-portrait>img{object-position:center top}}
+@media(max-height:540px){.wheel-stage{top:0}.featured-plate{height:55svh;min-height:170px}.wheel-stage .eyebrow,.table-foot{display:none}.wheel-heading{margin-bottom:6px}.wheel-stage{padding-block:10px}.plate-caption{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){.wheel-section::after{display:none}.wheel-stage{position:relative;top:auto}.round-table{transition:none}}
+
+/* The fixed rim and foot stay in place while the wooden platter rotates above them. */
+.table-setting{width:min(100%,64svh);perspective:950px;isolation:isolate}
+.table-setting::before{content:"";position:absolute;inset:43% 13% 6%;border-radius:50% / 38%;background:linear-gradient(90deg,#1c110b,#52301c 18%,#925838 37%,#553018 60%,#29170c 88%);box-shadow:0 22px 24px -10px #080402e6,inset 0 -3px #ab794a}
+.table-plane{position:relative;transform:rotateX(29deg);transform-style:preserve-3d}
+.table-plane::before{content:"";position:absolute;inset:1% 0 -2%;border-radius:50%;background:#644027;box-shadow:0 2px #e1b979,0 5px #744525,0 8px #442916,0 11px #7d5434,0 14px #3b2415,0 16px #aa7949,0 19px #322015}
+.round-table{background:#4b3020 url('/assets/rosewood-turntable.webp') center/cover;border:2px solid #be9563;box-shadow:inset 0 0 0 1px #f1d4a1;will-change:transform;transform-style:preserve-3d}
+.tasting-plate{width:25%;padding:1.2%;transform:translate(-50%,-50%) translateZ(3px);transition:transform .24s var(--ease),box-shadow .24s;border:2px solid #e0c9a0;background:linear-gradient(145deg,#f2e7c9,#9e8465 64%,#f1d8a8);box-shadow:0 4px 0 #8b7358,0 7px 0 #51402e,0 10px 10px #1a0f0bab}
+.tasting-plate[aria-pressed=true]{outline:0}
+.tasting-plate[data-nearest=true]{z-index:2;transform:translate(-50%,-50%) translateZ(14px) scale(1.23);box-shadow:0 0 0 2px #f6bd6d,0 5px 0 #916740,0 12px 14px #1a0f0bbd}
+.table-pointer{z-index:3;right:-2%;filter:drop-shadow(0 1px 3px #000)}
+.dish-picker{position:absolute;z-index:2;top:12px;right:12px;display:grid;gap:1px;background:#1c100cea;color:var(--cream);padding:6px 10px;border:1px solid #e4ad6690}
+.dish-picker span{font-size:.61rem;letter-spacing:.07em;color:var(--gold)}.dish-picker select{font:600 .79rem var(--body);max-width:100%;background:#1c100c}
+@media(max-width:650px){.wheel-layout{grid-template-columns:1.12fr 1fr}.table-setting{width:100%}.table-pointer{right:-4%}.dish-picker{top:6px;right:6px;padding:4px 6px}.dish-picker select{font-size:.68rem}.dish-picker span{font-size:.56rem}}
+@media(max-height:600px){.table-setting{width:min(100%,50svh)}}
+@media(prefers-reduced-motion:reduce){.tasting-plate{transition:none}}
+@media(min-width:651px){body:has(.diner-vignette) .table-foot{padding-right:clamp(90px,10vw,152px)}}
