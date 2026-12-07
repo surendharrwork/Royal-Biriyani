@@ -28,6 +28,11 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
   const compact=useMedia('(max-width: 760px), (pointer: coarse)') || ((navigator.hardwareConcurrency || 8)<=4)
   const active=useVisible(scene)
   const [returning]=useState(seen)
+  // Keep the same cut and playback position if the phone rotates during the intro.
+  const [portraitIntro]=useState(()=>matchMedia(
+    '(max-width: 767px), (max-width: 1024px) and (orientation: portrait), (max-width: 1024px) and (max-height: 540px)'
+  ).matches)
+  const introPoster=portraitIntro?media.posterMobile:media.poster
   const menuButton=useRef<HTMLButtonElement>(null)
   const [menu,setMenu]=useState(false),[scrolled,setScrolled]=useState(false)
   const [ambientPaused,setAmbientPaused]=useState(false)
@@ -37,7 +42,7 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
   const done=()=>{saveSeen();onReady()}
   useEffect(()=>{
     if(reduced||seen()){onReady();return}
-    const jobs=[media.hero, ...(INTRO_MODE==='video'?[media.poster]:[])]
+    const jobs=[media.hero, ...(INTRO_MODE==='video'?[introPoster]:[])]
     let live=true,loaded=0
     const tick=()=>{loaded++;if(live)setProgress(Math.round(loaded/(jobs.length+(INTRO_MODE==='video'?1:0))*100))}
     const preloads=jobs.map(src=>new Promise<boolean>(resolve=>{const img=new Image();img.onload=()=>{tick();resolve(true)};img.onerror=()=>{tick();resolve(false)};img.src=src}))
@@ -60,7 +65,7 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
       if(live){setProgress(100);setPlaying(true)}
     })
     return ()=>{live=false}
-  },[onReady,reduced])
+  },[onReady,reduced,introPoster])
   useEffect(()=>{
     const read=()=>{
       setScrolled(window.scrollY>35)
@@ -140,10 +145,11 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
     <div className="hero-art" aria-hidden="true">
       <img className="hero-still" src={media.hero} alt="" style={{opacity:ready?1:webgl?frame.current.photo:0}} fetchPriority="high"/>
       {!reduced&&ready&&<SteamFlow running={active&&!ambientPaused}/>}
-      {!webgl&&!reduced&&!returning&&(!ready||playing)&&<video className={'intro-video '+(playing&&!still&&!ready?'shown':'')} ref={intro} poster={media.poster} preload="auto" playsInline onEnded={()=>{setStill(true);done()}}>
-        <source media="(max-width: 767px), (max-height: 540px) and (max-width: 1024px)" src={media.introMobile} type="video/mp4"/>
-        <source src={media.intro} type="video/mp4"/>
-      </video>}
+      {!webgl&&!reduced&&!returning&&(!ready||playing)&&<video
+        className={'intro-video'+(portraitIntro?' portrait-intro':'')+(playing&&!still&&!ready?' shown':'')}
+        ref={intro} src={portraitIntro?media.introMobile:media.intro} poster={introPoster}
+        preload="auto" playsInline onEnded={()=>{setStill(true);done()}}
+      />}
     </div>
     {webgl&&playing&&!ready&&<div className="intro-line" aria-label={title}><span aria-hidden="true">{title.split('').map((c,i)=><span className="letter-mask" key={i}><i className="intro-letter">{c===' '?'\u00a0':c}</i></span>)}</span></div>}
     {!reduced&&webgl&&playing&&!ready&&<div className="effects"><CanvasBoundary><Suspense><Effects shot={frame} pointer={pointer} compact={compact} hero={ready} running={active&&(!ready||!ambientPaused)}/></Suspense></CanvasBoundary></div>}

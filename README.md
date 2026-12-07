@@ -31,7 +31,7 @@ The intro plays once per browser tab session. Skip Intro records the same sessio
 
 ## Mobile layouts
 
-Phone and short landscape viewports use a 768 × 432 intro with the same artwork, timing, and audio. When replacing the film, update both MP4 files. Small screens also receive a compact animated diner. The responsive stylesheet handles safe-area spacing, the compact navigation, portrait and landscape hero crops, touch controls and the reservation form.
+Phones and portrait tablets up to 1024 CSS pixels wide play a 720 × 1280 (9:16) intro, with a matching portrait poster. The framing follows the title, spice burst and handi reveal. Turning the phone during playback keeps the full frame visible and preserves the current playback position. Wide screens use the landscape cut. Both cuts share the same timing and cooking soundtrack. When replacing the film, update both MP4 files and their posters. Small screens also receive a compact animated diner. The responsive stylesheet handles safe-area spacing, compact navigation, hero crops, touch controls and the reservation form.
 
 ## Signature table
 
@@ -49,7 +49,7 @@ Native page scrolling turns a photographed rosewood platter in CSS perspective. 
 
 | File | Use |
 | --- | --- |
-| `intro.mp4`, `intro-mobile.mp4`, `intro-poster.jpg` | Intro video and its opening frame |
+| `intro.mp4`, `intro-mobile.mp4`, `intro-poster.jpg`, `intro-mobile-poster.jpg` | Landscape and portrait intro videos and their opening frames |
 | `hero-still.webp` | Closing frame matched to the intro, including its chicken-leg garnish. |
 | `sealed-handi.webp`, `story-lid.mp4` | Poster and scroll-scrubbable lid lift |
 | `kitchen-fire.webp` | Chef’s Table and gallery photograph |
