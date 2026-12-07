@@ -8,6 +8,7 @@ import Restaurant from './sections/Restaurant'
 import { Cursor } from './components/motion'
 import { useMedia } from './hooks/motion'
 import './styles.css'
+import './responsive.css'
 
 document.title=brand.name+' — '+brand.subtitle
 function App(){

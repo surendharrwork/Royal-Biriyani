@@ -78,7 +78,9 @@ export default function RotatingTable() {
       return
     }
     const bounds = geometry()
-    window.scrollTo({ top: bounds.start + next / last * bounds.travel, behavior: 'smooth' })
+    // The platter animates its own rotation. Reposition within the sticky section
+    // immediately so a viewport resize cannot interrupt a second scroll animation.
+    window.scrollTo({ top: bounds.start + next / last * bounds.travel, behavior: 'instant' })
   }
 
   return <section id="menu" className="wheel-section" ref={section} aria-labelledby="signature-heading">

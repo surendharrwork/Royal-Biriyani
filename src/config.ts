@@ -7,7 +7,7 @@ export const brand = {
 }
 export const asset = (name: string) => import.meta.env.BASE_URL + 'assets/' + name
 export const media = {
-  intro: asset('intro.mp4'), poster: asset('intro-poster.jpg'),
+  intro: asset('intro.mp4'), introMobile: asset('intro-mobile.mp4'), poster: asset('intro-poster.jpg'),
   hero: asset('hero-still.webp'),
   sealed: asset('sealed-handi.webp'), story: asset('story-lid.mp4'), kitchen: asset('kitchen-fire.webp')
 }

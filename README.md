@@ -29,6 +29,10 @@ The WebGL mode uses the labels in `src/scenes/timeline.ts`. Its timeline drives 
 
 The intro plays once per browser tab session. Skip Intro records the same session preference as completing it. Use a new private tab or clear the `dum-and-ember-intro` sessionStorage key to replay it. The picture-timed soundtrack plays by default. When a browser blocks audible autoplay, the intro starts muted. A click or keypress on the scene can restore sound during playback. The intro mixes the supplied clip with close-up cooking foley. Scrolling past the opening hands control to the page immediately. Reduced-motion settings skip the intro, preserve the hero still, and disable particles and parallax. Smaller or lower-core devices run fewer instances and a lower canvas DPR. Offscreen and hidden-tab rendering pauses.
 
+## Mobile layouts
+
+Phone and short landscape viewports use a 768 × 432 intro with the same artwork, timing, and audio. When replacing the film, update both MP4 files. Small screens also receive a compact animated diner. The responsive stylesheet handles safe-area spacing, the compact navigation, portrait and landscape hero crops, touch controls and the reservation form.
+
 ## Signature table
 
 Native page scrolling turns a photographed rosewood platter in CSS perspective. The nearest plate rises and enlarges as it passes the picker. When scrolling pauses, the nearest plate settles at the pointer and the detail portrait updates. Each plate, the arrow controls and the dish selector can be operated by keyboard. Reduced motion uses direct selection.
@@ -45,13 +49,13 @@ Native page scrolling turns a photographed rosewood platter in CSS perspective. 
 
 | File | Use |
 | --- | --- |
-| `intro.mp4`, `intro-poster.jpg` | Intro video and its opening frame |
+| `intro.mp4`, `intro-mobile.mp4`, `intro-poster.jpg` | Intro video and its opening frame |
 | `hero-still.webp` | Closing frame matched to the intro, including its chicken-leg garnish. |
 | `sealed-handi.webp`, `story-lid.mp4` | Poster and scroll-scrubbable lid lift |
 | `kitchen-fire.webp` | Chef’s Table and gallery photograph |
 | `chicken-dum.webp`, `mutton-dum.webp`, `vegetable-dum.webp`, `egg-biryani.webp`, `paneer-dum.webp`, `royal-combo.webp` | Menu, ingredients and gallery placeholders |
 | `rosewood-turntable.webp` | Photographic tabletop texture |
-| `telugu-diner.webp`, `telugu-diner-motion.webp` | Still and animated versions of the Telugu diner vignette. Reduced motion uses the still. |
+| `telugu-diner.webp`, `telugu-diner-motion.webp`, `telugu-diner-small.webp` | Still and animated versions of the Telugu diner vignette. Reduced motion uses the still. |
 | `grain.webp` | Decorative grain layer |
 
 For final production, supply restaurant photography, a color-matched intro and hero still, a textured copper handi GLB with a separate lid node if replacing the procedural rig, compressed PBR textures, and cleared sound stems if replacing the source soundtrack.
@@ -79,5 +83,3 @@ The built-in image generator produced the photo placeholders. The supplied clip 
 **Tabletop**
 
 > Top-down orthographic photograph of an empty round antique polished Indian rosewood serving turntable filling a square frame, centered circle. Rich medium walnut brown wood with beautiful natural flowing grain and bookmatched panels, subtle handmade brass inlay double rings near edge, a small circular engraved brass flower medallion at exact center. Thin brass rim. Soft even overhead lighting so it can be rotated on a website. No food, no plates, no utensils, no type, no props. Table surface only; very dark brown background outside the circle.
-#   R o y a l - B i r i y a n i  
- 

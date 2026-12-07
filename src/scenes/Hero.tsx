@@ -27,6 +27,8 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
   const pointer=useRef({x:0,y:0})
   const compact=useMedia('(max-width: 760px), (pointer: coarse)') || ((navigator.hardwareConcurrency || 8)<=4)
   const active=useVisible(scene)
+  const [returning]=useState(seen)
+  const menuButton=useRef<HTMLButtonElement>(null)
   const [menu,setMenu]=useState(false),[scrolled,setScrolled]=useState(false)
   const [ambientPaused,setAmbientPaused]=useState(false)
   const [mode,setMode]=useState<'webgl'|'video'>(INTRO_MODE),[progress,setProgress]=useState(0)
@@ -104,6 +106,28 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
       window.removeEventListener('keydown',restoreSound)
     }
   },[playing,ready,mode,active])
+  useEffect(()=>{
+    if(!menu)return
+    const closeOutside=(event:PointerEvent)=>{
+      if(event.target instanceof Element&&!event.target.closest('.nav'))setMenu(false)
+    }
+    const escape=(event:KeyboardEvent)=>{
+      if(event.key==='Escape'){
+        setMenu(false)
+        menuButton.current?.focus()
+      }
+    }
+    const desktop=matchMedia('(min-width: 1025px)')
+    const closeOnDesktop=()=>{if(desktop.matches)setMenu(false)}
+    document.addEventListener('pointerdown',closeOutside)
+    document.addEventListener('keydown',escape)
+    desktop.addEventListener('change',closeOnDesktop)
+    return ()=>{
+      document.removeEventListener('pointerdown',closeOutside)
+      document.removeEventListener('keydown',escape)
+      desktop.removeEventListener('change',closeOnDesktop)
+    }
+  },[menu])
   const webgl=mode==='webgl'
   const isCinematic=!ready&&!reduced
   return <section className={'hero '+(ready?'hero-live':'')} id="top" ref={scene} onPointerMove={e=>{
@@ -116,7 +140,10 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
     <div className="hero-art" aria-hidden="true">
       <img className="hero-still" src={media.hero} alt="" style={{opacity:ready?1:webgl?frame.current.photo:0}} fetchPriority="high"/>
       {!reduced&&ready&&<SteamFlow running={active&&!ambientPaused}/>}
-      {!webgl&&!reduced&&(!ready||playing)&&<video className={'intro-video '+(playing&&!still&&!ready?'shown':'')} ref={intro} src={media.intro} poster={media.poster} preload="auto" playsInline onEnded={()=>{setStill(true);done()}}/>}
+      {!webgl&&!reduced&&!returning&&(!ready||playing)&&<video className={'intro-video '+(playing&&!still&&!ready?'shown':'')} ref={intro} poster={media.poster} preload="auto" playsInline onEnded={()=>{setStill(true);done()}}>
+        <source media="(max-width: 767px), (max-height: 540px) and (max-width: 1024px)" src={media.introMobile} type="video/mp4"/>
+        <source src={media.intro} type="video/mp4"/>
+      </video>}
     </div>
     {webgl&&playing&&!ready&&<div className="intro-line" aria-label={title}><span aria-hidden="true">{title.split('').map((c,i)=><span className="letter-mask" key={i}><i className="intro-letter">{c===' '?'\u00a0':c}</i></span>)}</span></div>}
     {!reduced&&webgl&&playing&&!ready&&<div className="effects"><CanvasBoundary><Suspense><Effects shot={frame} pointer={pointer} compact={compact} hero={ready} running={active&&(!ready||!ambientPaused)}/></Suspense></CanvasBoundary></div>}
@@ -124,9 +151,13 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
     {isCinematic&&<div className="intro-ui"><span className="intro-wordmark">{brand.name}</span>{!playing&&<div className="preload" role="status"><span>Preparing the opening scene</span><strong>{progress}%</strong><progress max={100} value={progress}/></div>}<div className="intro-actions"><button type="button" onClick={()=>{setStill(true);done()}}>Skip intro <span aria-hidden="true">↗</span></button></div></div>}
     {ready&&<>
       <div className="hero-shade" aria-hidden="true"/>
-      {createPortal(<header className={'nav '+(scrolled?'scrolled':'')}><a className="brand" href="#top" aria-label={brand.name}><span className="brand-icon" aria-hidden="true">♨</span><span>{brand.name}<small>{brand.subtitle}</small></span></a>
-        <button className="nav-toggle" type="button" aria-expanded={menu} aria-controls="site-links" onClick={()=>setMenu(v=>!v)}>{menu?'Close':'Menu'}</button>
-        <nav id="site-links" aria-label="Main navigation" className={menu?'mobile-open':''}>{links.map(([label,id])=><a key={id} onClick={()=>setMenu(false)} href={'#'+id}>{label}</a>)}</nav>
+      {createPortal(<header onClick={event=>{
+        if(menu&&event.target instanceof Element&&event.target.closest('a'))setMenu(false)
+      }} className={'nav '+(scrolled?'scrolled':'')}><a className="brand" href="#top" aria-label={brand.name}><span className="brand-icon" aria-hidden="true">♨</span><span>{brand.name}<small>{brand.subtitle}</small></span></a>
+        <button className="nav-toggle" ref={menuButton} type="button" aria-expanded={menu} aria-controls="site-links" onClick={()=>setMenu(v=>!v)}>{menu?'Close':'Menu'}</button>
+        <nav onBlur={event=>{
+          if(event.relatedTarget instanceof HTMLElement&&!event.currentTarget.parentElement?.contains(event.relatedTarget))setMenu(false)
+        }} id="site-links" aria-label="Main navigation" className={menu?'mobile-open':''}>{links.map(([label,id])=><a key={id} href={'#'+id}>{label}</a>)}</nav>
         <MagneticButton href={brand.orderUrl||'#menu'} className="button nav-cta">Order Now <span aria-hidden="true">↗</span></MagneticButton>
       </header>,document.body)}
       <div className="hero-content wrap">
@@ -136,7 +167,7 @@ export default function Hero({ready,onReady,reduced}:{ready:boolean,onReady:()=>
         <div className="hero-actions"><MagneticButton className="button primary" href={brand.orderUrl||'#menu'}>Order Online <span aria-hidden="true">↗</span></MagneticButton><MagneticButton className="button outline" href="#reservations">Book a Table</MagneticButton></div>
       </div>
       {!reduced&&<button type="button" className="ambient-control" onClick={()=>setAmbientPaused(v=>!v)} aria-label={ambientPaused?'Play ambient motion':'Pause ambient motion'}>{ambientPaused?'Play motion':'Pause motion'}</button>}
-      <a className="scroll-cue" href="#story"><SteamEffect/>Scroll to explore <span aria-hidden="true">↓</span></a>
+      <a className="scroll-cue" href="#story"><SteamEffect/><span className="scroll-label"><span>Scroll to </span>explore</span> <span aria-hidden="true">↓</span></a>
     </>}
   </section>
 }
